@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/gpx-core", "crates/gpx-wasm", "crates/gpx-server"]
+default-members = ["crates/gpx-server"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPX to KMZ, KML &amp; Excel Converter — Free Online Tool | UKH Tools</title>
+<meta name="description" content="Convert GPX files to KMZ, KML, or Excel (.xlsx) free online. Waypoints, routes, and tracks from Garmin and other GPS devices — conversion runs 100% in your browser, your file is never uploaded.">
+<link rel="canonical" href="https://www.ukhtechnologies.my.id/tools/gpx-converter/">
+<meta property="og:title" content="GPX to KMZ, KML &amp; Excel Converter — Free Online Tool">
+<meta property="og:description" content="Convert GPX to KMZ/KML for Google Earth or Excel for reports. Free, no sign-up, files never leave your browser.">
+<meta property="og:type" content="website">
+<!-- ANALYTICS: paste analytics snippet here -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{background:#0b1f3a;color:#fff;padding:14px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+  .brand span{color:#22c55e}
+  header nav a{color:#cbd5e1;text-decoration:none;font-size:14px;font-weight:600}
+  header nav a:hover{color:#fff}
+  main{padding:36px 0 8px}
+  h1{font-size:30px;line-height:1.25;color:#0f172a;margin-bottom:10px}
+  .lead{color:#475569;font-size:16px;margin-bottom:24px}
+  .tool{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+  #drop{border:2px dashed #94a3b8;border-radius:12px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+  #drop:hover,#drop.over{border-color:#2563eb;background:#eff6ff}
+  #drop .big{font-size:18px;font-weight:700;color:#0f172a}
+  #drop .small{color:#64748b;font-size:14px;margin-top:6px}
+  #file{display:none}
+  #error{display:none;margin-top:16px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:12px 16px;font-size:14px}
+  #result{display:none;margin-top:20px}
+  #result .fname{font-weight:700;color:#0f172a;word-break:break-all}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+  .stat{background:#f1f5f9;border-radius:10px;padding:10px 16px;min-width:110px}
+  .stat .n{font-size:20px;font-weight:800;color:#0f172a}
+  .stat .l{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+  .downloads{display:flex;flex-wrap:wrap;gap:12px}
+  .downloads button{flex:1 1 160px;border:none;border-radius:10px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;transition:background .15s}
+  .downloads button:hover{background:#1d4ed8}
+  .downloads button.kmz{background:#16a34a}.downloads button.kmz:hover{background:#15803d}
+  .downloads button.xlsx{background:#0f766e}.downloads button.xlsx:hover{background:#115e59}
+  .privacy{margin-top:14px;font-size:13px;color:#64748b}
+  .ad-slot{margin:28px 0;min-height:90px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;letter-spacing:.08em}
+  section{margin:32px 0}
+  h2{font-size:21px;color:#0f172a;margin-bottom:10px}
+  section p{color:#334155;margin-bottom:10px}
+  .faq h3{font-size:16px;color:#0f172a;margin:18px 0 4px}
+  .faq p{color:#475569}
+  footer{border-top:1px solid #e2e8f0;margin-top:40px;padding:22px 0;color:#94a3b8;font-size:13px}
+  footer a{color:#64748b}
+  @media (max-width:640px){h1{font-size:24px}#drop{padding:28px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://www.ukhtechnologies.my.id/">UKH <span>Tools</span></a>
+    <nav><a href="https://www.ukhtechnologies.my.id/">UKH Technologies</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>GPX to KMZ, KML &amp; Excel Converter</h1>
+  <p class="lead">Convert waypoints, routes, and tracks from your GPS device (Garmin Oregon, eTrex, GPSMAP, and any GPX source) into <strong>KMZ/KML</strong> for Google Earth or <strong>Excel (.xlsx)</strong> for reports. Free, no sign-up — and your file is never uploaded: conversion runs entirely in your browser.</p>
+
+  <div class="tool">
+    <div id="drop" role="button" tabindex="0" aria-label="Choose a GPX file">
+      <div class="big">Drop your .gpx file here</div>
+      <div class="small">or click to browse — waypoints, routes, and tracks are supported</div>
+    </div>
+    <input type="file" id="file" accept=".gpx,application/gpx+xml,text/xml">
+    <div id="error"></div>
+    <div id="result">
+      <div class="fname" id="fname"></div>
+      <div class="stats" id="stats"></div>
+      <div class="downloads">
+        <button class="kmz" data-fmt="kmz">Download KMZ</button>
+        <button data-fmt="kml">Download KML</button>
+        <button class="xlsx" data-fmt="xlsx">Download Excel</button>
+      </div>
+      <p class="privacy">Your GPX file was processed locally in this browser tab. Nothing was sent to a server.</p>
+    </div>
+  </div>
+
+  <!-- AD SLOT 1: below tool -->
+  <div class="ad-slot" id="ad-slot-1"></div>
+
+  <section>
+    <h2>What you get</h2>
+    <p><strong>KMZ / KML</strong> — open directly in Google Earth. Waypoints become placemarks with name, description, elevation, and time; routes and tracks become lines, grouped in folders.</p>
+    <p><strong>Excel (.xlsx)</strong> — three sheets ready for reporting: <em>Waypoints</em> (name, latitude, longitude, elevation, time, description), <em>Track Points</em> (every recorded point), and <em>Summary</em> (counts, total track distance in km, min/max elevation).</p>
+    <p>This tool was built by a telecom field engineer who surveys pole and fiber routes with a handheld GPS — the Excel layout matches the waypoint tables used in field survey reports.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Is my GPX file uploaded to a server?</h3>
+    <p>No. The converter is compiled from Rust to WebAssembly and runs 100% inside your browser. Your file never leaves your device, which also makes it fast and usable on a slow connection once the page has loaded.</p>
+    <h3>Which GPX files are supported?</h3>
+    <p>GPX 1.1 and 1.0 files containing waypoints (<code>wpt</code>), routes (<code>rte</code>), and tracks (<code>trk</code>) — including files exported from Garmin BaseCamp, handheld GPS units, and phone apps. Vendor extensions are ignored safely.</p>
+    <h3>KMZ or KML — which should I choose?</h3>
+    <p>KMZ is the compressed form of KML and the usual choice for sharing and opening in Google Earth. Choose KML if you need to inspect or edit the XML yourself.</p>
+    <h3>What is in the Excel file?</h3>
+    <p>A Waypoints sheet, a Track Points sheet with one row per recorded point, and a Summary sheet with counts, total track distance (haversine), and elevation range. Headers are frozen and filters are enabled.</p>
+    <h3>Is it really free?</h3>
+    <p>Yes. There is no account, no file-size paywall, and no watermark. The page is supported by ads.</p>
+  </section>
+
+  <!-- AD SLOT 2: above footer -->
+  <div class="ad-slot" id="ad-slot-2"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 <a href="https://www.ukhtechnologies.my.id/">UKH Technologies</a> · GPX conversion runs locally in your browser; no files are uploaded or stored.
+  </div>
+</footer>
+
+<script type="module">
+import init, { convert, summarize } from './pkg/gpx_wasm.js';
+
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+const errorBox = document.getElementById('error');
+const result = document.getElementById('result');
+let current = null; // { bytes: Uint8Array, base: string }
+
+const ready = init().catch(err => showError('Could not load the converter engine: ' + err));
+
+function showError(msg) {
+  errorBox.textContent = msg;
+  errorBox.style.display = 'block';
+  result.style.display = 'none';
+}
+function clearError() { errorBox.style.display = 'none'; }
+
+async function handleFile(file) {
+  clearError();
+  if (!file) return;
+  await ready;
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const base = file.name.replace(/\.gpx$/i, '') || 'converted';
+  let summary;
+  try {
+    summary = JSON.parse(summarize(bytes));
+  } catch (e) {
+    current = null;
+    showError(String(e));
+    return;
+  }
+  current = { bytes, base };
+  document.getElementById('fname').textContent = file.name;
+  const stats = [
+    [summary.waypoints, 'Waypoints'],
+    [summary.tracks, 'Tracks'],
+    [summary.trackPoints, 'Track points'],
+    [summary.routes, 'Routes'],
+    [summary.distanceKm.toFixed(2) + ' km', 'Track distance'],
+  ];
+  if (summary.eleMin !== null) stats.push([summary.eleMin + '–' + summary.eleMax + ' m', 'Elevation']);
+  document.getElementById('stats').innerHTML = stats
+    .map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`)
+    .join('');
+  result.style.display = 'block';
+}
+
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+fileInput.addEventListener('change', () => handleFile(fileInput.files[0]));
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.add('over');
+}));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.remove('over');
+}));
+drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
+
+const MIME = {
+  kmz: 'application/vnd.google-earth.kmz',
+  kml: 'application/vnd.google-earth.kml+xml',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+};
+document.querySelectorAll('.downloads button').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (!current) return;
+    clearError();
+    const fmt = btn.dataset.fmt;
+    try {
+      const out = convert(current.bytes, fmt, current.base);
+      const blob = new Blob([out], { type: MIME[fmt] });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = current.base + '.' + fmt;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (e) {
+      showError(String(e));
+    }
+  });
+});
+</script>
+</body>
+</html>

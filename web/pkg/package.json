@@ -1,0 +1,16 @@
+{
+  "name": "gpx-wasm",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "gpx_wasm_bg.wasm",
+    "gpx_wasm.js",
+    "gpx_wasm.d.ts"
+  ],
+  "main": "gpx_wasm.js",
+  "types": "gpx_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

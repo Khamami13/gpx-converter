@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" creator="Garmin Oregon 650" version="1.1">
+  <metadata>
+    <name>Sumurpanggang survey 2026-12-24</name>
+    <time>2026-12-24T03:40:12Z</time>
+  </metadata>
+  <wpt lat="-6.9404420" lon="109.1198150">
+    <ele>12.5</ele>
+    <time>2026-12-24T02:15:00Z</time>
+    <name>P001</name>
+    <desc>Existing pole 9m, good condition</desc>
+    <sym>Pin, Blue</sym>
+  </wpt>
+  <wpt lat="-6.9408120" lon="109.1201040">
+    <ele>13.1</ele>
+    <time>2026-12-24T02:19:00Z</time>
+    <name>FAT-01</name>
+    <desc>Proposed FAT location &amp; slack hanger</desc>
+    <sym>Flag, Green</sym>
+  </wpt>
+  <wpt lat="-6.9412100" lon="109.1205120">
+    <ele>11.8</ele>
+    <time>2026-12-24T02:24:00Z</time>
+    <name>FDT</name>
+    <desc>FDT 48C cabinet</desc>
+    <sym>Pin, Red</sym>
+  </wpt>
+  <trk>
+    <name>Morning survey walk</name>
+    <trkseg>
+      <trkpt lat="-6.9404420" lon="109.1198150"><ele>12.0</ele><time>2026-12-24T02:15:00Z</time></trkpt>
+      <trkpt lat="-6.9406200" lon="109.1199600"><ele>12.8</ele><time>2026-12-24T02:17:00Z</time></trkpt>
+      <trkpt lat="-6.9408120" lon="109.1201040"><ele>13.1</ele><time>2026-12-24T02:19:00Z</time></trkpt>
+      <trkpt lat="-6.9410000" lon="109.1203200"><ele>12.2</ele><time>2026-12-24T02:21:30Z</time></trkpt>
+      <trkpt lat="-6.9412100" lon="109.1205120"><ele>11.8</ele><time>2026-12-24T02:24:00Z</time></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="-6.9415000" lon="109.1208000"><ele>12.4</ele><time>2026-12-24T02:40:00Z</time></trkpt>
+      <trkpt lat="-6.9418200" lon="109.1210500"><ele>14.0</ele><time>2026-12-24T02:44:00Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
